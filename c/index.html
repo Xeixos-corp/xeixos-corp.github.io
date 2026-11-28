@@ -33,6 +33,10 @@
   .n { display: inline-block; width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 13px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 14px; margin-right: 8px; }
   .btn { display: block; text-align: center; margin-top: 12px; padding: 13px; border-radius: 12px; font-weight: 600; text-decoration: none; background: var(--accent); color: var(--on-accent); }
   .btn.secondary { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .btn.big { font-size: 19px; padding: 16px; margin-top: 0; }
+  .kept { color: var(--sub); font-size: 15px; text-align: center; margin: 10px 0 0; }
+  .have { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-top: 28px; }
+  .have p { margin: 0; color: var(--sub); font-size: 15px; }
   .note { color: var(--sub); font-size: 14px; margin-top: 24px; }
   .bad { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
   [hidden] { display: none !important; }
@@ -44,13 +48,17 @@
   <h1 id="title"></h1>
   <p class="lead" id="lead"></p>
 
-  <ol id="steps">
-    <li><span class="n">1</span><span id="s1"></span>
-      <a class="btn secondary" id="store" href="https://apps.apple.com/app/id6799254811"></a></li>
-    <li><span class="n">2</span><span id="s2"></span></li>
-    <li><span class="n">3</span><span id="s3"></span>
-      <a class="btn" id="open" href="#"></a></li>
-  </ol>
+  <!-- One button. A tap is the only moment a page may copy, so the store
+       is never opened automatically: the tap copies the invite, then goes to
+       the App Store, and the app offers to paste it after installing. -->
+  <div id="steps">
+    <a class="btn big" id="store" href="https://apps.apple.com/app/id6799254811"></a>
+    <p class="kept" id="kept"></p>
+    <div class="have">
+      <p id="have"></p>
+      <a class="btn secondary" id="open" href="#"></a>
+    </div>
+  </div>
 
   <div class="bad" id="invalid" hidden></div>
   <p class="note" id="android"></p>
@@ -61,33 +69,33 @@
   var T = {
     pt: {
       title: 'Convidaram-te para o Seixo',
-      lead: 'Mensagens privadas, sem número de telefone, sem email, sem nome.',
-      s1: 'Instala o Seixo.', store: 'Abrir na App Store',
-      s2: 'Abre a app e cria a tua conta. Demora segundos.',
-      s3: 'Volta a esta página e abre o convite:', open: 'Abrir o convite no Seixo',
+      lead: 'Mensagens privadas, sem número de telefone, sem email, sem nome. Cifradas, e desaparecem.',
+      store: 'Instalar o Seixo',
+      kept: 'O convite fica guardado: depois de instalares, abre o Seixo e carrega em Colar.',
+      have: 'Já tens o Seixo?', open: 'Abrir o convite',
       invalid: 'Este link está incompleto. Pede a quem to enviou que o volte a enviar.',
       android: 'Por agora, o Seixo só existe para iPhone.',
-      privacy: 'O código do convite está na parte do link depois de «#», que o teu navegador nunca envia a nenhum servidor. Esta página não tem rastreio nem cookies.'
+      privacy: 'O código do convite está na parte do link depois de «#», que o teu navegador nunca envia a nenhum servidor. Esta página não tem rastreio nem cookies: só avisa o nosso servidor de que foi aberta, para sabermos quantas vezes os convites são abertos, sem saber por quem nem qual.'
     },
     en: {
       title: "You've been invited to Seixo",
-      lead: 'Private messages, with no phone number, no email, no name.',
-      s1: 'Install Seixo.', store: 'Open in the App Store',
-      s2: 'Open the app and create your account. It takes seconds.',
-      s3: 'Come back to this page and open the invite:', open: 'Open the invite in Seixo',
+      lead: 'Private messages, with no phone number, no email, no name. Encrypted, and they disappear.',
+      store: 'Install Seixo',
+      kept: 'The invite is kept: after installing, open Seixo and tap Paste.',
+      have: 'Already have Seixo?', open: 'Open the invite',
       invalid: 'This link is incomplete. Ask whoever sent it to send it again.',
       android: 'For now, Seixo is only available for iPhone.',
-      privacy: 'The invite code is in the part of the link after "#", which your browser never sends to any server. This page has no tracking and no cookies.'
+      privacy: 'The invite code is in the part of the link after "#", which your browser never sends to any server. This page has no tracking and no cookies: it only tells our server it was opened, so we know how often invites are opened, without knowing by whom or which one.'
     },
     es: {
       title: 'Te han invitado a Seixo',
-      lead: 'Mensajes privados, sin número de teléfono, sin email, sin nombre.',
-      s1: 'Instala Seixo.', store: 'Abrir en la App Store',
-      s2: 'Abre la app y crea tu cuenta. Tarda segundos.',
-      s3: 'Vuelve a esta página y abre la invitación:', open: 'Abrir la invitación en Seixo',
+      lead: 'Mensajes privados, sin número de teléfono, sin email, sin nombre. Cifrados, y desaparecen.',
+      store: 'Instalar Seixo',
+      kept: 'La invitación queda guardada: después de instalar, abre Seixo y toca Pegar.',
+      have: '¿Ya tienes Seixo?', open: 'Abrir la invitación',
       invalid: 'Este enlace está incompleto. Pide a quien te lo envió que lo vuelva a enviar.',
       android: 'Por ahora, Seixo solo está disponible para iPhone.',
-      privacy: 'El código de la invitación está en la parte del enlace después de «#», que tu navegador nunca envía a ningún servidor. Esta página no tiene rastreo ni cookies.'
+      privacy: 'El código de la invitación está en la parte del enlace después de «#», que tu navegador nunca envía a ningún servidor. Esta página no tiene rastreo ni cookies: solo avisa a nuestro servidor de que se abrió, para saber cuántas veces se abren las invitaciones, sin saber quién ni cuál.'
     }
   };
   var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
@@ -98,13 +106,50 @@
   }
   var t = T[lang];
   document.documentElement.lang = lang;
-  ['title', 'lead', 's1', 'store', 's2', 's3', 'open', 'invalid', 'android', 'privacy'].forEach(function (k) {
+  ['title', 'lead', 'store', 'kept', 'have', 'open', 'invalid', 'android', 'privacy'].forEach(function (k) {
     document.getElementById(k).textContent = t[k];
   });
 
   var code = (location.hash || '').replace(/^#/, '');
   if (/^[A-Za-z0-9_-]{16,64}$/.test(code)) {
     document.getElementById('open').href = 'seixo://invite#' + code;
+
+    // Installing Seixo loses this page, and with it the invite. So the store
+    // button copies the invite link first; after creating an account the app
+    // offers to paste it ("Were you invited?"). Only on the press, which is
+    // the only time a page may write to the clipboard anyway.
+    var store = document.getElementById('store');
+    // Copied as a link (text/uri-list) as well as text, so the app can ask
+    // iOS "is there a link?" without reading it, and show its "Were you
+    // invited?" card only to people who actually came from here.
+    store.addEventListener('click', function (event) {
+      if (!navigator.clipboard) return;
+      event.preventDefault();
+      var go = function () { location.href = store.href; };
+      var url = location.href;
+      var plain = function () {
+        return navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : Promise.reject();
+      };
+      try {
+        if (window.ClipboardItem && navigator.clipboard.write) {
+          navigator.clipboard.write([new ClipboardItem({
+            'text/plain': new Blob([url], { type: 'text/plain' }),
+            'text/uri-list': new Blob([url], { type: 'text/uri-list' })
+          })]).then(go, function () { plain().then(go, go); });
+          return;
+        }
+      } catch (e) {}
+      plain().then(go, go);
+    });
+
+    // One more in today's count of invite pages opened. Nothing is sent: no
+    // code (it stays after the "#"), no cookie, no identifier.
+    // (supabase/migrations/0041_invite_stats.sql)
+    try {
+      fetch('https://zopexbtdbqboijysmpuy.supabase.co/functions/v1/invite-opened', {
+        method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
   } else {
     document.getElementById('steps').hidden = true;
     document.getElementById('invalid').hidden = false;
