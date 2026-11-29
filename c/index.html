@@ -61,7 +61,7 @@
   </div>
 
   <div class="bad" id="invalid" hidden></div>
-  <p class="note" id="android"></p>
+  <p class="note"><span id="android"></span> <a id="otherLink" href="#"></a></p>
   <p class="note" id="privacy"></p>
 </main>
 <script>
@@ -74,7 +74,10 @@
       kept: 'O convite fica guardado: depois de instalares, abre o Seixo e carrega em Colar.',
       have: 'Já tens o Seixo?', open: 'Abrir o convite',
       invalid: 'Este link está incompleto. Pede a quem to enviou que o volte a enviar.',
-      android: 'Por agora, o Seixo só existe para iPhone.',
+      android: 'Tens Android?', androidLink: 'Descarregar para Android',
+      iphone: 'Tens iPhone?', iphoneLink: 'Instalar pela App Store',
+      apk: 'Descarregar para Android',
+      apkKept: 'O convite fica guardado. Abre o ficheiro descarregado para instalar (o Android pede autorização para instalar apps de fora da Google Play) e depois, no Seixo, carrega em Colar.',
       privacy: 'O código do convite está na parte do link depois de «#», que o teu navegador nunca envia a nenhum servidor. Esta página não tem rastreio nem cookies: só avisa o nosso servidor de que foi aberta, para sabermos quantas vezes os convites são abertos, sem saber por quem nem qual.'
     },
     en: {
@@ -84,7 +87,10 @@
       kept: 'The invite is kept: after installing, open Seixo and tap Paste.',
       have: 'Already have Seixo?', open: 'Open the invite',
       invalid: 'This link is incomplete. Ask whoever sent it to send it again.',
-      android: 'For now, Seixo is only available for iPhone.',
+      android: 'Have Android?', androidLink: 'Download for Android',
+      iphone: 'Have an iPhone?', iphoneLink: 'Install from the App Store',
+      apk: 'Download for Android',
+      apkKept: 'The invite is kept. Open the downloaded file to install (Android asks permission to install apps from outside Google Play), then in Seixo tap Paste.',
       privacy: 'The invite code is in the part of the link after "#", which your browser never sends to any server. This page has no tracking and no cookies: it only tells our server it was opened, so we know how often invites are opened, without knowing by whom or which one.'
     },
     es: {
@@ -94,7 +100,10 @@
       kept: 'La invitación queda guardada: después de instalar, abre Seixo y toca Pegar.',
       have: '¿Ya tienes Seixo?', open: 'Abrir la invitación',
       invalid: 'Este enlace está incompleto. Pide a quien te lo envió que lo vuelva a enviar.',
-      android: 'Por ahora, Seixo solo está disponible para iPhone.',
+      android: '¿Tienes Android?', androidLink: 'Descargar para Android',
+      iphone: '¿Tienes iPhone?', iphoneLink: 'Instalar desde la App Store',
+      apk: 'Descargar para Android',
+      apkKept: 'La invitación queda guardada. Abre el archivo descargado para instalar (Android pide permiso para instalar apps de fuera de Google Play) y luego, en Seixo, toca Pegar.',
       privacy: 'El código de la invitación está en la parte del enlace después de «#», que tu navegador nunca envía a ningún servidor. Esta página no tiene rastreo ni cookies: solo avisa a nuestro servidor de que se abrió, para saber cuántas veces se abren las invitaciones, sin saber quién ni cuál.'
     }
   };
@@ -109,6 +118,28 @@
   ['title', 'lead', 'store', 'kept', 'have', 'open', 'invalid', 'android', 'privacy'].forEach(function (k) {
     document.getElementById(k).textContent = t[k];
   });
+
+  // Android (from 1.20.0): Seixo is an APK on GitHub, not on Google Play. An
+  // Android phone gets the download as its main button, and the App Store as
+  // the small link below; any other device, the other way round. The same
+  // button copies the invite first, as for the App Store.
+  var APP_STORE = 'https://apps.apple.com/app/id6799254811';
+  var APK = 'https://github.com/Xeixos-corp/seixo/releases/latest/download/Seixo.apk';
+  var isAndroid = /Android/i.test(navigator.userAgent || '');
+  var storeButton = document.getElementById('store');
+  var other = document.getElementById('otherLink');
+  if (isAndroid) {
+    storeButton.href = APK;
+    storeButton.textContent = t.apk;
+    document.getElementById('kept').textContent = t.apkKept;
+    document.getElementById('android').textContent = t.iphone;
+    other.textContent = t.iphoneLink;
+    other.href = APP_STORE;
+  } else {
+    storeButton.href = APP_STORE;
+    other.textContent = t.androidLink;
+    other.href = APK;
+  }
 
   var code = (location.hash || '').replace(/^#/, '');
   if (/^[A-Za-z0-9_-]{16,64}$/.test(code)) {
