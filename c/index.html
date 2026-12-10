@@ -142,7 +142,9 @@
   }
 
   var code = (location.hash || '').replace(/^#/, '');
-  if (/^[A-Za-z0-9_-]{16,64}$/.test(code)) {
+  // Seixo 2.0 links add the inviter's mailbox key after a dot; it only
+  // passes through to the app, like the code, and is never sent anywhere.
+  if (/^[A-Za-z0-9_-]{16,64}(\.[A-Za-z0-9_-]{22})?$/.test(code)) {
     document.getElementById('open').href = 'seixo://invite#' + code;
 
     // Installing Seixo loses this page, and with it the invite. So the store
