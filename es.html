@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seixo: mensajes privados, sin número de teléfono</title>
+<meta name="description" content="Seixo es un mensajero cifrado de extremo a extremo. Sin número de teléfono, email ni contraseña. El servidor guarda lo mínimo, por poco tiempo.">
+<meta name="theme-color" content="#F5F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1F1D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="alternate" hreflang="pt" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="alternate" hreflang="es" href="es.html">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<script src="assets/home.js" defer></script>
+</head>
+<body>
+<!-- Seixo's home page. The invite links live in /c/ and are claimed by the app
+     (see .well-known); nothing on this page touches them. -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="es.html"><img src="assets/pebble-64.png" alt="" width="28" height="25">Seixo</a>
+    <nav class="nav" aria-label="Seixo"><a href="es.html" class="current" aria-current="page">Inicio</a><a href="https://xeixos-corp.github.io/Seixo-Legal/es.html">Privacidad</a><a href="https://xeixos-corp.github.io/Seixo-Legal/terms-es.html">Términos</a><a href="https://xeixos-corp.github.io/Seixo-Legal/faq-es.html">Preguntas frecuentes</a></nav>
+    <nav class="lang" aria-label="Language"><a href="index.html" hreflang="pt" lang="pt">PT</a><a href="en.html" hreflang="en" lang="en">EN</a><a href="es.html" hreflang="es" lang="es" class="current">ES</a></nav>
+  </div>
+</header>
+
+<section class="home-hero">
+  <div class="home-hero-inner">
+    <div>
+      <div class="pebble"><img src="assets/pebble.png" alt="" width="320" height="285"></div>
+      <p class="eyebrow">Mensajero privado</p>
+      <h1>Mensajes privados.<br><span>Sin número de teléfono.</span></h1>
+      <p class="lead">Seixo cifra cada mensaje y cada llamada en tu teléfono, con el protocolo Signal. No pide número, email ni contraseña, y el servidor guarda lo mínimo, por poco tiempo.</p>
+      <div class="cta"><a class="btn btn-primary" href="https://apps.apple.com/app/id6799254811"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.5 2.7-1.3z"/></svg>App Store</a><a class="btn btn-secondary" href="https://xeixos-corp.github.io/Seixo-Legal/faq-es.html#android"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.7-3a.4.4 0 0 0-.7-.4l-1.7 3A10.6 10.6 0 0 0 12 8.2c-1.7 0-3.3.3-4.8 1l-1.8-3a.4.4 0 0 0-.7.3l1.7 3C3.6 11 1.6 13.9 1.3 17.3h21.4c-.3-3.4-2.3-6.3-5.1-7.8zM7 14.6a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</a></div>
+      <p class="fine">Gratis y sin publicidad. Para mayores de 18 años.</p>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="phone-screen">
+        <div class="phone-head"><div class="avatar">A</div><div><span class="who">Ana</span><span class="seal">🔒 Cifrado de extremo a extremo</span></div></div>
+        <div class="chat">
+          <div class="bubble them">¡Hola! ¿Ya instalaste Seixo?</div>
+          <div class="bubble me">¡Sí! Ni me pidió el número 😄</div>
+          <div class="bubble them">Y los mensajes desaparecen solos<span class="timer">⏱ desaparece en 1 día</span></div>
+          <div class="bubble me">Perfecto. Hablamos por aquí 👌</div>
+        </div>
+        <div class="composer">Escribe un mensaje…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="section">
+    <div class="section-head">
+      <p class="eyebrow">Lo que sabe el servidor</p>
+      <h2>El servidor sabe muy poco. Y la app te dice qué.</h2>
+      <p>Cada mensaje sale de tu teléfono ya cerrado. El servidor solo lo entrega, y lo borra en cuanto llega.</p>
+    </div>
+    <div class="flow" aria-hidden="true">
+      <div class="wire"></div>
+      <div class="envelope"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <div class="node"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div><div class="label">Tú</div><div class="sub">cifra el mensaje</div></div>
+      <div class="node server"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><div class="label">Servidor</div><div class="sub">solo entrega</div></div>
+      <div class="node"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div><div class="label">La otra persona</div><div class="sub">descifra el mensaje</div></div>
+    </div>
+    <div class="sees">
+      <div class="card"><h3><span class="dot" style="background:#C9A227"></span>El servidor ve</h3><ul><li>para quién es el mensaje</li><li>la hora y el tamaño aproximado</li><li>tu dirección IP, como cualquier web</li></ul></div>
+      <div class="card"><h3><span class="dot" style="background:#4f7f5a"></span>El servidor no ve</h3><ul><li>lo que escribiste, tus fotos y tus llamadas</li><li>quién envió el mensaje, entre apps 2.0</li><li>tu nombre, tu foto y tus contactos</li></ul></div>
+    </div>
+    <p class="sees-note">En la app, la pantalla «Lo que sabe el servidor» te muestra todo lo que el servidor guarda sobre ti, en tiempo real. <a href="https://xeixos-corp.github.io/Seixo-Legal/es.html">Leer la política de privacidad</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <p class="eyebrow">Hecho de otra forma</p>
+    <h2>Pequeñas cosas que marcan la diferencia</h2>
+  </div>
+  <div class="features">
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/><path d="M3 3l18 18"/></svg></div><h3>Sin número ni email</h3><p>La cuenta se crea en tu teléfono. Nadie necesita tu número para hablar contigo.</p></div>
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></div><h3>Mensajes que desaparecen</h3><p>Cada conversación tiene un temporizador. Cuando termina, el mensaje se borra.</p></div>
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><h3>Llamadas cifradas</h3><p>Llamadas de voz entre iPhone y Android, incluso con la pantalla bloqueada.</p></div>
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Tu IP, a la vista</h3><p>Un botón muestra la dirección que ve el servidor, para que sepas qué queda registrado.</p></div>
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9.5 12.5l2 2 3.5-4"/></svg></div><h3>Código de pánico</h3><p>Un segundo código borra la app al instante si alguien te obliga a abrirla.</p></div>
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><h3>Invitaciones de un solo uso</h3><p>Envía un enlace a quien quieras. Sirve una vez y caduca en 7 días.</p></div>
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/></svg></div><h3>Copia con 12 palabras</h3><p>Lleva tu cuenta a un teléfono nuevo. Solo tú tienes la llave.</p></div>
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div><h3>Código abierto</h3><p>Todo el código es público. Cualquiera puede comprobar lo que decimos.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="section">
+    <div class="section-head">
+      <p class="eyebrow">Empezar</p>
+      <h2>En menos de un minuto</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Instala Seixo</h3><p>En la App Store, o en Android desde nuestra página de GitHub.</p></div>
+      <div class="step"><h3>Abre la app</h3><p>La cuenta se crea al momento. Sin formularios ni códigos por SMS.</p></div>
+      <div class="step"><h3>Invita a alguien</h3><p>Envía una invitación. O pruébalo antes con la cuenta de demostración.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section final">
+  <div class="pebble"><img src="assets/pebble.png" alt="" width="320" height="285"></div>
+  <div class="section-head">
+    <h2>Prueba Seixo</h2>
+    <p>Tus conversaciones son tuyas. Solo tuyas.</p>
+  </div>
+  <div class="cta"><a class="btn btn-primary" href="https://apps.apple.com/app/id6799254811"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.5 2.7-1.3z"/></svg>App Store</a><a class="btn btn-secondary" href="https://xeixos-corp.github.io/Seixo-Legal/faq-es.html#android"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.7-3a.4.4 0 0 0-.7-.4l-1.7 3A10.6 10.6 0 0 0 12 8.2c-1.7 0-3.3.3-4.8 1l-1.8-3a.4.4 0 0 0-.7.3l1.7 3C3.6 11 1.6 13.9 1.3 17.3h21.4c-.3-3.4-2.3-6.3-5.1-7.8zM7 14.6a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</a></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="promise"><img src="assets/pebble-64.png" alt="" width="30" height="27"><p>Seixo es un mensajero cifrado de extremo a extremo, sin número de teléfono, email ni contraseña. Esta web no usa cookies, estadísticas ni nada de otras empresas.</p></div>
+    <div><h4>Documentos</h4><ul><li><a href="https://xeixos-corp.github.io/Seixo-Legal/es.html">Privacidad</a></li><li><a href="https://xeixos-corp.github.io/Seixo-Legal/terms-es.html">Términos</a></li><li><a href="https://xeixos-corp.github.io/Seixo-Legal/faq-es.html">Preguntas frecuentes</a></li><li><a href="https://xeixos-corp.github.io/Seixo-Legal/convite-es.html">Cómo invitar</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="mailto:seixo.app@proton.me">seixo.app@proton.me</a></li><li><a href="https://apps.apple.com/app/id6799254811">App Store</a></li><li><a href="https://github.com/Xeixos-corp/seixo">Código abierto</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>
